@@ -1,0 +1,4 @@
+LIBRARY iphone_media_ext
+EXPORTS
+    DllCanUnloadNow   PRIVATE
+    DllGetClassObject PRIVATE

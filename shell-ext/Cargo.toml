@@ -1,0 +1,27 @@
+[package]
+name = "shell-ext"
+description = "Windows COM/WIC codec and Shell Thumbnail Provider cdylib (Terasyn)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "iphone_media_ext"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+heif-parser = { path = "../heif-parser" }
+mf-decoder = { path = "../mf-decoder" }
+windows-core = "0.61"
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+
+[lints]
+workspace = true

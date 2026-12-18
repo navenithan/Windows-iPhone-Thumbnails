@@ -1,0 +1,20 @@
+# Cargo build output & binaries (source-only repository)
+/target/
+*.dll
+*.exe
+*.lib
+*.pdb
+
+# Local media test corpus and verification outputs (keep personal iPhone captures out of Git)
+test_assets/*.heic
+test_assets/*.HEIC
+test_assets/*.heif
+test_assets/*.HEIF
+test_assets/*.mov
+test_assets/*.MOV
+test_assets/*.png
+test_assets/*.h265
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db

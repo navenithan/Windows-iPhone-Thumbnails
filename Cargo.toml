@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = [
+    "heif-parser",
+    "mf-decoder",
+    "shell-ext",
+    "cli-harness",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.lints.rust]
+# Require explicit `unsafe { ... }` blocks inside `unsafe fn` across every crate.
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Cargo reads [profile.*] tables only from the workspace root Cargo.toml.
+# Setting `panic = "abort"` in release ensures a Rust panic can never unwind
+# across an `extern "system"` COM boundary (which would be Undefined Behavior).
+[profile.release]
+panic = "abort"
+lto = true
+strip = true
+codegen-units = 1

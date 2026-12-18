@@ -1,0 +1,25 @@
+[package]
+name = "cli-harness"
+description = "Local CLI test runner for inspecting HEIC boxes, testing decoding, and exercising WIC in-process"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+heif-parser = { path = "../heif-parser" }
+mf-decoder = { path = "../mf-decoder" }
+shell-ext = { path = "../shell-ext" }
+png = "0.17"
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Memory",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+
+[lints]
+workspace = true

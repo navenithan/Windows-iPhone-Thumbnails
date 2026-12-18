@@ -1,0 +1,12 @@
+[package]
+name = "heif-parser"
+description = "Pure-Rust, zero-unsafe ISO-BMFF / HEIC container parser and Annex-B bitstream converter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Strictly pure Rust: zero external dependencies and zero `windows` crate usage.
+[dependencies]
+
+[lints]
+workspace = true

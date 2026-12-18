@@ -1,0 +1,111 @@
+Windows Registry Editor Version 5.00
+
+; =============================================================================
+; Terasyn HEIC WIC Decoder (iphone_media_ext.dll)
+; CLSID            : {A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}
+; Vendor GUID      : {D5B8A1F0-4E3C-4A29-9F61-2C8E7D1B3054}
+; Container Format : {E1E62521-6787-405B-A339-500715B5763F} (GUID_ContainerFormatHeif)
+; Pixel Format     : {6FDDC324-4E03-4BFE-B185-3D77768DC90F} (32bppBGRA)
+; WIC Category     : {7ED96837-96F0-4812-B211-F13C24117ED3} (CATID_WICBitmapDecoders)
+; =============================================================================
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}]
+@="Terasyn HEIC WIC Decoder"
+"Author"="Terasyn"
+"FriendlyName"="Terasyn HEIC WIC Decoder"
+"Version"="0.1.0.0"
+"SpecVersion"="1.0.0.0"
+"Vendor"="{D5B8A1F0-4E3C-4A29-9F61-2C8E7D1B3054}"
+"ContainerFormat"="{E1E62521-6787-405B-A339-500715B5763F}"
+"FileExtensions"=".heic,.heif"
+"MimeTypes"="image/heic,image/heif"
+"SupportAnimation"=dword:00000000
+"SupportChromakey"=dword:00000000
+"SupportLossless"=dword:00000000
+"SupportMultiframe"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}\InprocServer32]
+@="C:\\Program Files\\TerasynMediaCodecs\\iphone_media_ext.dll"
+"ThreadingModel"="Both"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}\Formats]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}\Formats\{6FDDC324-4E03-4BFE-B185-3D77768DC90F}]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}\Patterns]
+
+; Pattern 0: "ftypheic" at byte offset 4
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}\Patterns\0]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"Pattern"=hex:66,74,79,70,68,65,69,63
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; Pattern 1: "ftypmif1" at byte offset 4
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}\Patterns\1]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"Pattern"=hex:66,74,79,70,6d,69,66,31
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; Pattern 2: "ftypheix" at byte offset 4 (extended/10-bit HEIC)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}\Patterns\2]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"Pattern"=hex:66,74,79,70,68,65,69,78
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; Register under WIC Bitmap Decoders Category (CATID_WICBitmapDecoders)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{7ED96837-96F0-4812-B211-F13C24117ED3}\Instance\{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}]
+"CLSID"="{A3C7E814-92B5-4F61-8E3A-1D4C6B2F9071}"
+"FriendlyName"="Terasyn HEIC WIC Decoder"
+
+; =============================================================================
+; Terasyn HEIC Fast Shell Thumbnail Provider (IInitializeWithStream + IThumbnailProvider)
+; CLSID : {B4D8F925-03C6-4E72-9F4B-2E5D7C3A8182}
+; Decodes the embedded 240x320 `thmb` item (~10-15ms) instead of 48 full-res tiles.
+; =============================================================================
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{B4D8F925-03C6-4E72-9F4B-2E5D7C3A8182}]
+@="Terasyn HEIC Thumbnail Provider"
+"DisableProcessIsolation"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{B4D8F925-03C6-4E72-9F4B-2E5D7C3A8182}\InprocServer32]
+@="C:\\Program Files\\TerasynMediaCodecs\\iphone_media_ext.dll"
+"ThreadingModel"="Both"
+
+; Bind .heic and .heif Shell IThumbnailProvider ({E357FCCD-A995-4576-B01F-234630154E96})
+; Register under both the extension key and SystemFileAssociations so Windows 11
+; resolves Terasyn even when HKCU UserChoice points to Microsoft Photos (AppX ProgId).
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\.heic\ShellEx\{e357fccd-a995-4576-b01f-234630154e96}]
+@="{B4D8F925-03C6-4E72-9F4B-2E5D7C3A8182}"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\.heif\ShellEx\{e357fccd-a995-4576-b01f-234630154e96}]
+@="{B4D8F925-03C6-4E72-9F4B-2E5D7C3A8182}"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SystemFileAssociations\.heic\ShellEx\{e357fccd-a995-4576-b01f-234630154e96}]
+@="{B4D8F925-03C6-4E72-9F4B-2E5D7C3A8182}"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SystemFileAssociations\.heif\ShellEx\{e357fccd-a995-4576-b01f-234630154e96}]
+@="{B4D8F925-03C6-4E72-9F4B-2E5D7C3A8182}"
+
+; =============================================================================
+; Terasyn MOV Fast Shell Thumbnail Provider (IInitializeWithStream + IThumbnailProvider)
+; CLSID : {C5E90A36-14D7-4F83-A05C-3F6E8D4B9293}
+; Single-keyframe upright thumbnailer with direct NV12 downscaling & HDR tone-mapping.
+; =============================================================================
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{C5E90A36-14D7-4F83-A05C-3F6E8D4B9293}]
+@="Terasyn MOV Thumbnail Provider"
+"DisableProcessIsolation"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{C5E90A36-14D7-4F83-A05C-3F6E8D4B9293}\InprocServer32]
+@="C:\\Program Files\\TerasynMediaCodecs\\iphone_media_ext.dll"
+"ThreadingModel"="Both"
+
+; Bind .mov Shell IThumbnailProvider ({E357FCCD-A995-4576-B01F-234630154E96})
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\.mov\ShellEx\{e357fccd-a995-4576-b01f-234630154e96}]
+@="{C5E90A36-14D7-4F83-A05C-3F6E8D4B9293}"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SystemFileAssociations\.mov\ShellEx\{e357fccd-a995-4576-b01f-234630154e96}]
+@="{C5E90A36-14D7-4F83-A05C-3F6E8D4B9293}"
